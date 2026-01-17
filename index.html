@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maillo AI - 专业跨境服务平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background: #030303;
+            color: #f5f5f7;
+            overflow-x: hidden;
+        }
+        
+        /* 全局光晕背景 */
+        .glow-background {
+            background: radial-gradient(circle at 50% 50%, rgba(26, 26, 46, 0.6) 0%, #030303 100%);
+        }
+        
+        /* 卡片基础样式 */
+        .saas-card {
+            background: #0f0f12;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 28px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .saas-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 40px rgba(255, 255, 255, 0.05);
+            transform: translateY(-4px);
+        }
+        
+        /* 图标容器 */
+        .icon-container {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .icon-container-blue {
+            background: rgba(59, 130, 246, 0.15);
+            box-shadow: inset 0 0 30px rgba(59, 130, 246, 0.3);
+        }
+        
+        .icon-container-purple {
+            background: rgba(168, 85, 247, 0.15);
+            box-shadow: inset 0 0 30px rgba(168, 85, 247, 0.3);
+        }
+        
+        .icon-container-orange {
+            background: rgba(251, 146, 60, 0.15);
+            box-shadow: inset 0 0 30px rgba(251, 146, 60, 0.3);
+        }
+        
+        /* 导航栏 */
+        .navbar {
+            height: 52px;
+            background: rgba(3, 3, 3, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .nav-link {
+            font-size: 12px;
+            font-weight: 400;
+            color: #f5f5f7;
+            letter-spacing: -0.01em;
+            transition: opacity 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            opacity: 0.7;
+        }
+        
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 20px);
+            left: 50%;
+            transform: translateX(-50%) translateY(-10px);
+            background: rgba(15, 15, 18, 0.95);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 8px 0;
+            min-width: 200px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.28, 0.11, 0.32, 1);
+            z-index: 1000;
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+        
+        .dropdown-item {
+            display: block;
+            padding: 10px 20px;
+            font-size: 13px;
+            color: #f5f5f7;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+            margin: 2px 8px;
+            border-radius: 8px;
+        }
+        
+        .dropdown-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Hero Section with Video */
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: -1;
+        }
+        
+        /* 按钮样式 */
+        .saas-button {
+            display: inline-block;
+            padding: 12px 24px;
+            font-size: 17px;
+            font-weight: 400;
+            color: #f5f5f7;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 999px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .saas-button:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.05);
+        }
+        
+        .saas-button-primary {
+            background: rgba(59, 130, 246, 0.2);
+            border-color: rgba(59, 130, 246, 0.4);
+        }
+        
+        .saas-button-primary:hover {
+            background: rgba(59, 130, 246, 0.3);
+        }
+        
+        /* 媒体包装器 */
+        .media-wrapper {
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .media-wrapper:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+        
+        .media-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* 视差滚动 */
+        .parallax {
+            transition: transform 0.1s ease-out;
+        }
+        
+        /* 视频容器 */
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            overflow: hidden;
+            border-radius: 28px;
+        }
+        
+        .video-container video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -1;
+        }
+        
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 0;
+        }
+        
+        /* 视觉设计包渐变 */
+        .package-starter {
+            background: linear-gradient(135deg, rgba(15, 15, 18, 0.9) 0%, rgba(30, 30, 45, 0.9) 100%);
+        }
+        
+        .package-hot {
+            background: linear-gradient(135deg, rgba(30, 30, 45, 0.9) 0%, rgba(45, 30, 60, 0.9) 100%);
+        }
+        
+        .package-upgrade {
+            background: linear-gradient(135deg, rgba(45, 30, 60, 0.9) 0%, rgba(60, 30, 75, 0.9) 100%);
+        }
+        
+        @media (max-width: 1024px) {
+            .bento-large,
+            .bento-medium,
+            .bento-small {
+                grid-column: span 12;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar fixed top-0 left-0 right-0 z-50 flex items-center">
+        <div class="max-w-7xl mx-auto px-6 w-full">
+            <div class="flex items-center justify-between h-12">
+                <div class="flex items-center">
+                    <span class="text-lg font-semibold text-white">Maillo AI</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <div class="dropdown">
+                        <a href="#global-shop" class="nav-link">全球开店</a>
+                        <div class="dropdown-menu">
+                            <a href="#shop-setup" class="dropdown-item">店铺开通</a>
+                            <a href="#independent-site" class="dropdown-item">独立站搭建</a>
+                        </div>
+                    </div>
+                    
+                    <div class="dropdown">
+                        <a href="#visual-design" class="nav-link">视觉设计</a>
+                        <div class="dropdown-menu">
+                            <a href="#starter-pack" class="dropdown-item">启航包</a>
+                            <a href="#hot-pack" class="dropdown-item">爆款包</a>
+                            <a href="#upgrade-pack" class="dropdown-item">升级包</a>
+                        </div>
+                    </div>
+                    
+                    <div class="dropdown">
+                        <a href="#video-section" class="nav-link">视频拍摄剪辑</a>
+                        <div class="dropdown-menu">
+                            <a href="#product-shooting" class="dropdown-item">产品拍摄</a>
+                            <a href="#video-editing" class="dropdown-item">后期剪辑</a>
+                        </div>
+                    </div>
+                    
+                    <div class="dropdown">
+                        <a href="#coaching" class="nav-link">陪跑服务</a>
+                        <div class="dropdown-menu">
+                            <a href="#product-selection" class="dropdown-item">选品指导</a>
+                            <a href="#operation" class="dropdown-item">代运营</a>
+                        </div>
+                    </div>
+                    
+                    <a href="#about" class="nav-link">关于我们</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Video Background -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <video autoplay muted loop class="hero-video">
+            <source src="https://videos.pexels.com/video-files/3045163/3045163-hd_1920_1080_30fps.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        
+        <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
+            <h1 class="text-7xl md:text-9xl font-bold text-white mb-6 leading-none tracking-tighter">
+                让您的品牌<br>
+                征服全球市场
+            </h1>
+            <p class="text-2xl md:text-3xl text-gray-400 mb-12 font-light">
+                专业的跨境电商一站式服务平台
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#services" class="saas-button saas-button-primary">立即开始</a>
+                <a href="#about" class="saas-button">了解详情</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 服务板块 - Bento Layout -->
+    <section id="services" class="py-32 px-6 glow-background">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-12 gap-6">
+                <!-- 全球开店 - 左侧60% -->
+                <div class="saas-card p-12 col-span-12 lg:col-span-7" id="global-shop">
+                    <div class="flex items-center mb-6">
+                        <div class="icon-container icon-container-blue mr-4">
+                            <svg class="w-8 h-8 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 002 2v1a2 2 0 002 2h2.945M11 3.055V5a2 2 0 002 2h1a2 2 0 002 2v1a2 2 0 002 2v1a2 2 0 002 2h2.945M21 11V9a2 2 0 00-2-2h-1a2 2 0 00-2-2v-1a2 2 0 00-2-2h-1a2 2 0 00-2-2V3.055M21 13v1a2 2 0 01-2 2h-1a2 2 0 01-2 2v1a2 2 0 01-2 2h-1a2 2 0 01-2 2H9a2 2 0 01-2-2v-1a2 2 0 00-2-2H4a2 2 0 01-2-2V9a2 2 0 012-2h1a2 2 0 002-2V4a2 2 0 012-2h1a2 2 0 002 2v1a2 2 0 002 2h1z"></path>
+                            </svg>
+                        </div>
+                        <h2 class="text-5xl font-bold text-white tracking-tighter">全球开店</h2>
+                    </div>
+                    <p class="text-xl text-gray-400 mb-8">快速入驻全球主流电商平台，绿色通道，专业指导</p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="text-lg font-semibold text-white mb-2">店铺开通</h3>
+                            <p class="text-gray-400 text-sm">亚马逊、eBay、Shopify等平台快速入驻</p>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-white mb-2">独立站搭建</h3>
+                            <p class="text-gray-400 text-sm">Shopify、WooCommerce专业建站服务</p>
+                        </div>
+                    </div>
+                    <div class="mt-8 media-wrapper h-64">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80" alt="全球开店" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                
+                <!-- 右侧上下堆叠两个小卡片 -->
+                <div class="col-span-12 lg:col-span-5 space-y-6">
+                    <div class="saas-card p-8">
+                        <div class="icon-container icon-container-blue mb-4">
+                            <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2 tracking-tighter">全球物流</h3>
+                        <p class="text-gray-400 text-sm">从头程物流、海外仓配到末端派送，为您量身定制成本更低、时效更高的交付路径。</p>
+                    </div>
+                    
+                    <div class="saas-card p-8">
+                        <div class="icon-container icon-container-blue mb-4">
+                            <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2 tracking-tighter">数据分析</h3>
+                        <p class="text-gray-400 text-sm">深度数据挖掘，市场趋势分析，竞品研究</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 视觉设计板块 -->
+    <section id="visual-design" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <div class="flex items-center justify-center mb-6">
+                    <div class="icon-container icon-container-purple mr-4">
+                        <svg class="w-8 h-8 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-6xl font-bold text-white tracking-tighter">视觉设计</h2>
+                </div>
+                <p class="text-xl text-gray-400">AI驱动的产品摄影与品牌视觉设计</p>
+            </div>
+            
+            <!-- 16:9 高质量设计感大图 -->
+            <div class="saas-card p-0 mb-12 overflow-hidden">
+                <div class="media-wrapper h-96">
+                    <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=1920&q=80" alt="Minimalist Apple Studio" class="w-full h-full object-cover parallax">
+                </div>
+            </div>
+            
+            <!-- 三个包的横向流式卡片 -->
+            <div class="space-y-8">
+                <div class="saas-card package-starter p-12" id="starter-pack">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                        <div>
+                            <h3 class="text-4xl font-bold text-white mb-6 tracking-tighter">启航包</h3>
+                            <p class="text-xl text-gray-400 mb-6">适合新手卖家</p>
+                            <ul class="space-y-4 text-gray-400">
+                                <li class="flex items-start">
+                                    <span class="text-white mr-3">•</span>
+                                    <span>10张产品精修图</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-white mr-3">•</span>
+                                    <span>基础背景替换</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-white mr-3">•</span>
+                                    <span>产品详情页设计</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-white mr-3">•</span>
+                                    <span>品牌Logo设计</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="flex items-center justify-center">
+                            <div class="text-7xl font-bold text-white tracking-tighter">¥2,999</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="saas-card package-hot p-12" id="hot-pack">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                        <div>
+                            <h3 class="text-4xl font-bold text-white mb-6 tracking-tighter">爆款包</h3>
+                            <p class="text-xl text-gray-400 mb-6">适合成长型卖家</p>
+                            <ul class="space-y-4 text-gray-400">
+                                <li class="flex items-start">
+                                    <span class="text-white mr-3">•</span>
+                                    <span>30张产品精修图</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-white mr-3">•</span>
+                                    <span>高级背景替换与合成</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-white mr-3">•</span>
+                                    <span>产品视频制作（3个）</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-white mr-3">•</span>
+                                    <span>完整品牌视觉系统</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="flex items-center justify-center">
+                            <div class="text-7xl font-bold text-white tracking-tighter">¥8,999</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="saas-card package-upgrade p-12" id="upgrade-pack">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                        <div>
+                            <h3 class="text-4xl font-bold text-white mb-6 tracking-tighter">升级包</h3>
+                            <p class="text-xl text-gray-400 mb-6">适合品牌型卖家</p>
+                            <ul class="space-y-4 text-gray-400">
+                                <li class="flex items-start">
+                                    <span class="text-white mr-3">•</span>
+                                    <span>无限量产品精修图</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-white mr-3">•</span>
+                                    <span>专业产品摄影</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-white mr-3">•</span>
+                                    <span>产品视频制作（不限）</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-white mr-3">•</span>
+                                    <span>专属设计师服务</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="flex items-center justify-center">
+                            <div>
+                                <div class="text-7xl font-bold text-white mb-2 tracking-tighter">¥19,999</div>
+                                <p class="text-gray-400 text-center">/月</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 视频拍摄板块 - 全屏视频背景 -->
+    <section id="video-section" class="py-32 px-6 glow-background">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <div class="flex items-center justify-center mb-6">
+                    <div class="icon-container icon-container-orange mr-4">
+                        <svg class="w-8 h-8 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-6xl font-bold text-white tracking-tighter">视频拍摄剪辑</h2>
+                </div>
+            </div>
+            
+            <!-- 全屏宽度视频容器 -->
+            <div class="video-container mb-12">
+                <video autoplay muted loop>
+                    <source src="path/to/your/video.mp4" type="video/mp4">
+                    <!-- 备用视频源 -->
+                    <source src="https://videos.pexels.com/video-files/3045163/3045163-hd_1920_1080_30fps.mp4" type="video/mp4">
+                </video>
+                <div class="video-overlay"></div>
+                <div class="relative z-10 p-12 h-full flex flex-col justify-center">
+                    <h3 class="text-4xl font-bold text-white mb-4 tracking-tighter">专业视频制作服务</h3>
+                    <p class="text-xl text-gray-300 mb-8">从产品拍摄到后期剪辑，一站式视频解决方案</p>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="saas-card p-12" id="product-shooting">
+                    <h3 class="text-3xl font-bold text-white mb-4 tracking-tighter">产品拍摄</h3>
+                    <p class="text-gray-400 mb-6">专业摄影棚配备专业灯光设备，确保产品细节完美呈现</p>
+                    <ul class="space-y-3 text-gray-400">
+                        <li>• 360度产品展示</li>
+                        <li>• 多角度拍摄</li>
+                        <li>• 高清4K画质</li>
+                    </ul>
+                    <div class="mt-8 media-wrapper h-48">
+                        <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800&q=80" alt="产品拍摄" class="w-full h-full object-cover parallax">
+                    </div>
+                </div>
+                <div class="saas-card p-12" id="video-editing">
+                    <h3 class="text-3xl font-bold text-white mb-4 tracking-tighter">后期剪辑</h3>
+                    <p class="text-gray-400 mb-6">专业视频剪辑服务，包括基础剪辑、特效制作、多语言版本</p>
+                    <ul class="space-y-3 text-gray-400">
+                        <li>• 视频裁剪、拼接、转场</li>
+                        <li>• 动态文字、特效动画</li>
+                        <li>• 字幕翻译、配音服务</li>
+                    </ul>
+                    <div class="mt-8 media-wrapper h-48">
+                        <img src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=800&q=80" alt="后期剪辑" class="w-full h-full object-cover parallax">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 陪跑服务板块 -->
+    <section id="coaching" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-6xl font-bold text-white mb-16 text-center tracking-tighter">陪跑服务</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="saas-card p-12" id="product-selection">
+                    <div class="icon-container icon-container-blue mb-6">
+                        <svg class="w-8 h-8 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-3xl font-bold text-white mb-4 tracking-tighter">选品指导</h3>
+                    <p class="text-gray-400 mb-6">专业选品分析，1对1指导服务</p>
+                    <ul class="space-y-3 text-gray-400">
+                        <li>• 市场趋势分析</li>
+                        <li>• 竞品研究</li>
+                        <li>• 利润空间评估</li>
+                        <li>• 专属选品顾问</li>
+                    </ul>
+                </div>
+                <div class="saas-card p-12" id="operation">
+                    <div class="icon-container icon-container-blue mb-6">
+                        <svg class="w-8 h-8 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-3xl font-bold text-white mb-4 tracking-tighter">代运营</h3>
+                    <p class="text-gray-400 mb-6">店铺运营与数据分析服务</p>
+                    <ul class="space-y-3 text-gray-400">
+                        <li>• Listing优化</li>
+                        <li>• 广告投放管理</li>
+                        <li>• 销售数据分析</li>
+                        <li>• 运营报告</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我们 -->
+    <section id="about" class="py-32 px-6 glow-background">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-6xl font-bold text-white mb-16 text-center tracking-tighter">关于我们</h2>
+            <div class="saas-card p-12">
+                <h3 class="text-4xl font-bold text-white mb-8 tracking-tighter">品牌故事</h3>
+                <div class="space-y-6 text-lg text-gray-400 leading-relaxed">
+                    <p>
+                        Maillo AI 成立于2020年，是一家专注于为跨境电商卖家提供一站式服务的科技公司。
+                        我们深知跨境卖家在品牌出海过程中面临的挑战，从视觉设计到店铺运营，从选品到营销，
+                        每一个环节都需要专业支持。
+                    </p>
+                    <p>
+                        我们的使命是让每一个中国品牌都能轻松走向全球市场。通过AI技术与专业服务的结合，
+                        我们帮助卖家降低运营成本，提升品牌形象，实现业务增长。
+                    </p>
+                    <p>
+                        至今，我们已经服务了超过10,000家跨境电商卖家，帮助他们实现了从0到1的突破，
+                        从1到100的增长。我们相信，每一个品牌都有征服全球市场的潜力。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="py-24 px-6 border-t border-white border-opacity-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Maillo AI</h4>
+                    <p class="text-sm text-gray-400">
+                        专业的跨境电商一站式服务平台
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold text-gray-400 mb-4">服务</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#global-shop" class="hover:text-white transition-colors">全球开店</a></li>
+                        <li><a href="#visual-design" class="hover:text-white transition-colors">视觉设计</a></li>
+                        <li><a href="#video-section" class="hover:text-white transition-colors">视频拍摄</a></li>
+                        <li><a href="#coaching" class="hover:text-white transition-colors">陪跑服务</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold text-gray-400 mb-4">公司</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#about" class="hover:text-white transition-colors">关于我们</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold text-gray-400 mb-4">联系</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>service@maillo.ai</li>
+                        <li>400-123-4567</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white border-opacity-10 pt-8 text-center text-sm text-gray-400">
+                <p>&copy; 2024 Maillo AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // 视差滚动效果
+        const parallaxElements = document.querySelectorAll('.parallax');
+        
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            
+            parallaxElements.forEach(element => {
+                const rate = scrolled * 0.3;
+                element.style.transform = `translateY(${rate}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
